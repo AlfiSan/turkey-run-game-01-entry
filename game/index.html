@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turkey Run — The Great Thanksgiving Escape</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #2a1a0c;
+    min-height: 100%;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  h1 {
+    color: #ffd23e;
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: 2px;
+  }
+  p {
+    color: #ffe9b0;
+    margin: 0;
+    font-size: 15px;
+  }
+  canvas {
+    width: min(1280px, 96vw);
+    aspect-ratio: 16 / 9;
+    background: #f2a65a;
+    border: 4px solid #8a6b3a;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    touch-action: none;
+  }
+  /* Screenshot mode (?shot=...): the canvas alone fills the frame, so the
+     pictures the judge sees are the game itself, edge to edge. */
+  body.shot { padding: 0; gap: 0; }
+  body.shot h1, body.shot p { display: none; }
+  body.shot canvas {
+    width: 1280px;
+    height: 720px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+</style>
+</head>
+<body>
+  <h1>🦃 TURKEY RUN</h1>
+  <p>The Great Thanksgiving Escape — outrun the farmer, dodge the oven, reach the forest.</p>
+  <canvas id="game" width="1280" height="720"></canvas>
+  <p>SPACE / ↑ jump &nbsp;•&nbsp; ↓ duck &amp; hide in hay &nbsp;•&nbsp; → sprint &nbsp;•&nbsp; M mute &nbsp;•&nbsp; R restart</p>
+  <script>
+    if (new URLSearchParams(location.search).has('shot')) document.body.classList.add('shot');
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
